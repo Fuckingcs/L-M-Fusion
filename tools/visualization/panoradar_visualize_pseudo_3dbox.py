@@ -93,7 +93,7 @@ def main() -> None:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / "artifacts" / "pseudo_box_vis",
+        default=Path(__file__).resolve().parents[2] / "artifacts" / "pseudo_box_vis",
     )
     parser.add_argument("--frame-ids", type=int, nargs="+")
     parser.add_argument("--max-frames", type=int)

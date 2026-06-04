@@ -15,12 +15,12 @@ def main() -> None:
     parser.add_argument(
         "--sample-root",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / "artifacts" / "aligned_samples_strict",
+        default=Path(__file__).resolve().parents[2] / "artifacts" / "aligned_samples_strict",
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / "artifacts" / "pseudo_boxes_strict",
+        default=Path(__file__).resolve().parents[2] / "artifacts" / "pseudo_boxes_strict",
     )
     parser.add_argument("--trajectory-names", nargs="+", help="Optional subset, e.g. towne_moving__exp20230523-000")
     parser.add_argument("--max-trajectories", type=int)

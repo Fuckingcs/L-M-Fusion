@@ -13,7 +13,7 @@ def main() -> None:
     parser.add_argument(
         "--pseudo-box-root",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / "artifacts" / "pseudo_boxes_strict",
+        default=Path(__file__).resolve().parents[2] / "artifacts" / "pseudo_boxes_strict",
     )
     args = parser.parse_args()
 

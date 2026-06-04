@@ -32,7 +32,7 @@ def resolve_traj_dir(manifest: dict) -> Path:
     if traj_dir.exists():
         return traj_dir
 
-    alt_dir = Path(__file__).resolve().parents[1] / "data" / "raw" / manifest["scene_name"] / manifest["trajectory_name"]
+    alt_dir = Path(__file__).resolve().parents[2] / "data" / "raw" / manifest["scene_name"] / manifest["trajectory_name"]
     if alt_dir.exists():
         return alt_dir
 
@@ -131,7 +131,7 @@ def main() -> None:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / "artifacts" / "aligned_samples",
+        default=Path(__file__).resolve().parents[2] / "artifacts" / "aligned_samples",
         help="Base output directory.",
     )
     parser.add_argument(

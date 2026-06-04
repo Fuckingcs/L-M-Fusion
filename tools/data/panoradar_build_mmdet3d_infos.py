@@ -151,12 +151,12 @@ def main() -> None:
     parser.add_argument(
         "--sample-root",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / "artifacts" / "aligned_samples",
+        default=Path(__file__).resolve().parents[2] / "artifacts" / "aligned_samples",
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / "artifacts" / "mmdet3d_infos",
+        default=Path(__file__).resolve().parents[2] / "artifacts" / "mmdet3d_infos",
     )
     parser.add_argument(
         "--val-trajectories",

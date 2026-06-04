@@ -1,10 +1,12 @@
-_base_ = ['../_base_/default_runtime.py']
+from pathlib import Path
+
+_base_ = ['../../third_party/mmdetection3d/configs/_base_/default_runtime.py']
 
 custom_imports = dict(
     imports=['mmdet3d.datasets.panoradar_dataset'],
     allow_failed_imports=False)
 
-dataset_root = '/home/hu-jing-chen-xi/L-M-Fusion'
+dataset_root = str(Path(__file__).resolve().parents[2])
 train_ann_file = 'artifacts/mmdet3d_infos_pseudo_strict_v5/panoradar_concat_infos_train.pkl'
 val_ann_file = 'artifacts/mmdet3d_infos_pseudo_strict_v5/panoradar_concat_infos_val.pkl'
 class_names = ['person', 'non-person']

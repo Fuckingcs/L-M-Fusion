@@ -193,7 +193,7 @@ def main() -> None:
     parser.add_argument(
         "--root",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / "raw-data",
+        default=Path(__file__).resolve().parents[2] / "raw-data",
         help="Root directory that contains trajectory folders.",
     )
     parser.add_argument(
@@ -204,7 +204,7 @@ def main() -> None:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / "artifacts" / "alignment_manifests",
+        default=Path(__file__).resolve().parents[2] / "artifacts" / "alignment_manifests",
         help="Directory to store output manifests.",
     )
     args = parser.parse_args()

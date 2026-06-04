@@ -1,19 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="/home/hu-jing-chen-xi/L-M-Fusion"
-MMDET3D_ROOT="$ROOT/mmdetection3d"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+MMDET3D_ROOT="$ROOT/third_party/mmdetection3d"
 BASELINE="${1:-fusion}"
 
 case "$BASELINE" in
   fusion)
-    CONFIG="$MMDET3D_ROOT/configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-fusion.py"
+    CONFIG="$ROOT/configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-fusion.py"
     ;;
   lidar-only)
-    CONFIG="$MMDET3D_ROOT/configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-lidar-only.py"
+    CONFIG="$ROOT/configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-lidar-only.py"
     ;;
   radar-only)
-    CONFIG="$MMDET3D_ROOT/configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-radar-only.py"
+    CONFIG="$ROOT/configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-radar-only.py"
     ;;
   *)
     echo "Unknown baseline: $BASELINE" >&2

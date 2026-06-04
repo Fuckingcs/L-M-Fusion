@@ -25,7 +25,7 @@ ENV/
 
 # Datasets and generated data
 data/
-mmdetection3d/data/
+third_party/mmdetection3d/data/
 
 # Training artifacts, evaluation outputs, and checkpoints
 artifacts/

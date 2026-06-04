@@ -5,6 +5,9 @@ import pickle
 import numpy as np
 from pathlib import Path
 
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 def load_pkl(path):
     with open(path, 'rb') as f:
         return pickle.load(f)
@@ -89,7 +92,7 @@ def compute_ap(tp, fp, fn):
 
 def main():
     # 加载验证集信息
-    val_info_path = '/home/hu-jing-chen-xi/L-M-Fusion/artifacts/mmdet3d_infos_pseudo_strict_v4/panoradar_concat_infos_val.pkl'
+    val_info_path = PROJECT_ROOT / 'artifacts/mmdet3d_infos_pseudo_strict_v5/panoradar_concat_infos_val.pkl'
     val_data = load_pkl(val_info_path)
     
     print(f"验证集样本数: {len(val_data['data_list'])}")
@@ -112,9 +115,9 @@ def main():
     
     # 模型预测结果目录
     model_dirs = {
-        'Fusion': '/home/hu-jing-chen-xi/L-M-Fusion/artifacts/work_dirs/pointpillars_panoradar_fusion_v4_4gpu',
-        'LiDAR-only': '/home/hu-jing-chen-xi/L-M-Fusion/artifacts/work_dirs/pointpillars_panoradar_lidar_only_v4',
-        'mmWave-only': '/home/hu-jing-chen-xi/L-M-Fusion/artifacts/work_dirs/pointpillars_panoradar_radar_only_v4',
+        'Fusion': PROJECT_ROOT / 'artifacts/work_dirs/pointpillars_panoradar_fusion_v5',
+        'LiDAR-only': PROJECT_ROOT / 'artifacts/work_dirs/pointpillars_panoradar_lidar_only_v5',
+        'mmWave-only': PROJECT_ROOT / 'artifacts/work_dirs/pointpillars_panoradar_radar_only_v5',
     }
     
     print("\n" + "="*60)
