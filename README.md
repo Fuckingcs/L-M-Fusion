@@ -69,7 +69,6 @@
 | `mmdetection3d/configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-fusion.py` | LiDAR + mmWave concat 融合 baseline。 |
 | `mmdetection3d/configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-lidar-only.py` | 仅保留 `sensor_id=0` 点的 LiDAR baseline。 |
 | `mmdetection3d/configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-radar-only.py` | 仅保留 `sensor_id=1` 点的 mmWave baseline。 |
-| `mmdetection3d/configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-3d.py` | 兼容保留的旧入口，等价于早期 fusion 训练配置。 |
 
 ## Baseline 方案
 
