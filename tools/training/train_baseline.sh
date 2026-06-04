@@ -8,13 +8,13 @@ BASELINE="${1:-fusion}"
 
 case "$BASELINE" in
   fusion)
-    CONFIG="$ROOT/configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-fusion.py"
+    CONFIG="$ROOT/configs/panoradar/fusion.py"
     ;;
   lidar-only)
-    CONFIG="$ROOT/configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-lidar-only.py"
+    CONFIG="$ROOT/configs/panoradar/lidar_only.py"
     ;;
   radar-only)
-    CONFIG="$ROOT/configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-radar-only.py"
+    CONFIG="$ROOT/configs/panoradar/radar_only.py"
     ;;
   *)
     echo "Unknown baseline: $BASELINE" >&2

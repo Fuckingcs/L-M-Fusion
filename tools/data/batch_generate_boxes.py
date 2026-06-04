@@ -7,7 +7,7 @@ import argparse
 import json
 from pathlib import Path
 
-from panoradar_generate_pseudo_3dbox import build_instances_for_frame, resolve_processed_dir
+from generate_boxes import build_instances_for_frame, resolve_processed_dir
 
 
 def main() -> None:

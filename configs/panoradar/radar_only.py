@@ -1,4 +1,4 @@
-_base_ = ['./pointpillars_hv_secfpn_8xb4-20e_panoradar-base.py']
+_base_ = ['./base.py']
 
 train_pipeline = [
     dict(
@@ -7,7 +7,11 @@ train_pipeline = [
         load_dim=5,
         use_dim=5,
         backend_args=_base_.backend_args),
-    dict(type='FilterPointsBySensorId', sensor_ids=[0]),
+    dict(type='FilterPointsBySensorId', sensor_ids=[1]),
+    dict(
+        type='EnsureMinNumPoints',
+        min_num_points=1,
+        point_template=[0.5, 0.0, 0.0, 0.0, 1.0]),
     dict(type='LoadAnnotations3D', with_bbox_3d=True, with_label_3d=True),
     dict(type='RandomFlip3D', flip_ratio_bev_horizontal=0.5),
     dict(
@@ -30,7 +34,11 @@ test_pipeline = [
         load_dim=5,
         use_dim=5,
         backend_args=_base_.backend_args),
-    dict(type='FilterPointsBySensorId', sensor_ids=[0]),
+    dict(type='FilterPointsBySensorId', sensor_ids=[1]),
+    dict(
+        type='EnsureMinNumPoints',
+        min_num_points=1,
+        point_template=[0.5, 0.0, 0.0, 0.0, 1.0]),
     dict(
         type='MultiScaleFlipAug3D',
         img_scale=(1333, 800),
@@ -51,4 +59,3 @@ test_pipeline = [
 ]
 
 train_dataloader = dict(dataset=dict(pipeline=train_pipeline))
-

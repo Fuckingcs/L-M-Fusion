@@ -7,9 +7,9 @@ import argparse
 import json
 from pathlib import Path
 
-from panoradar_export_aligned_samples import load_manifest, export_frame_sample
-from panoradar_build_mmwave_points import process_frame as process_mmwave_frame
-from panoradar_concat_points import process_frame as process_concat_frame
+from export_samples import load_manifest, export_frame_sample
+from build_mmwave import process_frame as process_mmwave_frame
+from fuse_points import process_frame as process_concat_frame
 
 import numpy as np
 

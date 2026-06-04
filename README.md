@@ -26,21 +26,21 @@ The current mainline uses the `strict + v5` generated assets:
 
 | Tool | Purpose |
 | --- | --- |
-| `tools/data/panoradar_align_frames.py` | Build LiDAR/radar frame alignment manifests. |
-| `tools/data/panoradar_export_aligned_samples.py` | Export frame-level LiDAR and radar samples from raw trajectories. |
-| `tools/data/panoradar_build_mmwave_points.py` | Convert radar chirps into pseudo mmWave point clouds. |
-| `tools/data/panoradar_concat_points.py` | Concatenate LiDAR and mmWave points in the shared radar frame. |
-| `tools/data/panoradar_batch_prepare_concat.py` | Batch-generate strict fused samples. |
-| `tools/data/panoradar_generate_pseudo_3dbox.py` | Generate pseudo 3D boxes from 2D pano annotations and LiDAR points. |
-| `tools/data/panoradar_batch_generate_pseudo_3dbox.py` | Batch-generate pseudo 3D boxes over trajectories. |
-| `tools/data/panoradar_build_mmdet3d_infos.py` | Build MMDetection3D info files. |
-| `tools/data/panoradar_summarize_pseudo_boxes.py` | Summarize pseudo-box statistics. |
-| `tools/evaluation/panoradar_run_inference.py` | Run small-batch inference and export prediction JSON. |
-| `tools/evaluation/evaluate_model.py` | Inspect validation infos and available baseline checkpoints. |
-| `tools/visualization/panoradar_visualize_pseudo_3dbox.py` | Visualize pseudo boxes in BEV. |
-| `tools/visualization/panoradar_visualize_pseudo_3dbox_3d.py` | Render pseudo boxes as 3D point-cloud figures. |
-| `tools/visualization/panoradar_visualize_inference.py` | Visualize predictions against pseudo ground truth. |
-| `tools/training/train_panoradar_baseline.sh` | Train `fusion`, `lidar-only`, or `radar-only` baselines. |
+| `tools/data/align_frames.py` | Build LiDAR/radar frame alignment manifests. |
+| `tools/data/export_samples.py` | Export frame-level LiDAR and radar samples from raw trajectories. |
+| `tools/data/build_mmwave.py` | Convert radar chirps into pseudo mmWave point clouds. |
+| `tools/data/fuse_points.py` | Concatenate LiDAR and mmWave points in the shared radar frame. |
+| `tools/data/prepare_fusion.py` | Batch-generate strict fused samples. |
+| `tools/data/generate_boxes.py` | Generate pseudo 3D boxes from 2D pano annotations and LiDAR points. |
+| `tools/data/batch_generate_boxes.py` | Batch-generate pseudo 3D boxes over trajectories. |
+| `tools/data/build_infos.py` | Build MMDetection3D info files. |
+| `tools/data/summarize_boxes.py` | Summarize pseudo-box statistics. |
+| `tools/evaluation/run_inference.py` | Run small-batch inference and export prediction JSON. |
+| `tools/evaluation/evaluate.py` | Inspect validation infos and available baseline checkpoints. |
+| `tools/visualization/visualize_boxes_bev.py` | Visualize pseudo boxes in BEV. |
+| `tools/visualization/visualize_boxes_3d.py` | Render pseudo boxes as 3D point-cloud figures. |
+| `tools/visualization/visualize_predictions.py` | Visualize predictions against pseudo ground truth. |
+| `tools/training/train_baseline.sh` | Train `fusion`, `lidar-only`, or `radar-only` baselines. |
 
 ## MMDetection3D Integration
 
@@ -48,10 +48,10 @@ Project-specific detection configs live outside the vendored framework:
 
 | Config | Baseline |
 | --- | --- |
-| `configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-base.py` | Shared PointPillars base config. |
-| `configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-fusion.py` | LiDAR + mmWave concat fusion. |
-| `configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-lidar-only.py` | LiDAR-only input via `sensor_id=0`. |
-| `configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-radar-only.py` | mmWave-only input via `sensor_id=1`. |
+| `configs/panoradar/base.py` | Shared PointPillars base config. |
+| `configs/panoradar/fusion.py` | LiDAR + mmWave concat fusion. |
+| `configs/panoradar/lidar_only.py` | LiDAR-only input via `sensor_id=0`. |
+| `configs/panoradar/radar_only.py` | mmWave-only input via `sensor_id=1`. |
 
 The custom dataset and transforms are registered inside:
 
@@ -64,9 +64,9 @@ The custom dataset and transforms are registered inside:
 source /home/hu-jing-chen-xi/anaconda3/etc/profile.d/conda.sh
 conda activate panoradar-fusion
 
-bash tools/training/train_panoradar_baseline.sh fusion
-bash tools/training/train_panoradar_baseline.sh lidar-only
-bash tools/training/train_panoradar_baseline.sh radar-only
+bash tools/training/train_baseline.sh fusion
+bash tools/training/train_baseline.sh lidar-only
+bash tools/training/train_baseline.sh radar-only
 ```
 
 Equivalent direct MMDetection3D command:
@@ -74,7 +74,7 @@ Equivalent direct MMDetection3D command:
 ```bash
 export PYTHONPATH="$PWD/third_party/mmdetection3d:$PYTHONPATH"
 python third_party/mmdetection3d/tools/train.py \
-  configs/panoradar/pointpillars_hv_secfpn_8xb4-20e_panoradar-fusion.py \
+  configs/panoradar/fusion.py \
   --work-dir artifacts/work_dirs/pointpillars_panoradar_fusion
 ```
 
