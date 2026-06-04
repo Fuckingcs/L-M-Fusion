@@ -1,0 +1,58 @@
+# Local/editor state
+.DS_Store
+.vscode/
+.idea/
+.claude/
+
+# Python caches and build outputs
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Datasets and generated data
+data/
+mmdetection3d/data/
+
+# Training artifacts, evaluation outputs, and checkpoints
+artifacts/
+work_dirs/
+outputs/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.engine
+
+# Large/generated dataset derivatives
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.bin
+*.pcd
+*.ply
+*.las
+*.laz
+
+# Logs
+*.log
+logs/
+
+# Nested repository metadata backups
+.git.local-backup/
+*.git-backup/
